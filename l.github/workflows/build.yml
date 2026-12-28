@@ -1,0 +1,33 @@
+name: Build ESP32-S3 Firmware
+
+on:
+  push:
+    branches: [ main, master, principal ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Compile Firmware
+        run: pio run
+
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32s3-relogio-atmosferico
+          path: |
+            .pio/build/waveshare_esp32s3_amoled_216/firmware.bin
+            .pio/build/waveshare_esp32s3_amoled_216/bootloader.bin
+            .pio/build/waveshare_esp32s3_amoled_216/partitions.bin
